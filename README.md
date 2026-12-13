@@ -8,6 +8,8 @@ bus timeline.
 
 **Zero dependencies** — Python stdlib server + vanilla HTML/CSS/JS. No `npm install`, no `pip install`.
 
+![Multi-agent UI](screenshots/ui.png)
+
 ## ▶️ Run it
 
 ```powershell
