@@ -8,7 +8,7 @@ bus timeline.
 
 **Zero dependencies** — Python stdlib server + vanilla HTML/CSS/JS. No `npm install`, no `pip install`.
 
-img src="Screenshot 2026-12-13 181339.png" alt="Multi-agent UI" width="800">
+img src="https://github.com/rabdull1/Multi-agent-system/blob/main/Screenshot%202026-12-13%20181339.png" alt="Multi-agent UI" width="800">
 
 ## ▶️ Run it
 
