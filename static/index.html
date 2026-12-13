@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-agent Project — Agent Communication UI</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🕸️</span>
+    <div>
+      <h1>Multi-agent Project</h1>
+      <p>Agents talking to agents through a message bus</p>
+    </div>
+  </div>
+  <div class="status-group">
+    <span id="backendStatus" class="pill pill-warn" title="Backend connection status">● connecting…</span>
+    <span id="modeBadge" class="pill pill-muted" title="How agents generate text">mode: …</span>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- Agents -->
+  <aside class="panel agents-panel" aria-label="Agents">
+    <h2>Agents</h2>
+    <div id="agentList" class="agent-list"></div>
+    <div class="legend">
+      <h3>How to run</h3>
+      <code>python server.py</code>
+      <p>then open <code>http://127.0.0.1:8000</code>.<br>
+      Set <code>GEMINI_API_KEY</code> in <code>.env</code> to use Gemini,
+      or leave it unset for offline rule-based agents.</p>
+    </div>
+  </aside>
+
+  <!-- Centre: graph + composer + timeline -->
+  <section class="center">
+    <div class="panel graph-panel">
+      <div class="panel-head">
+        <h2>Agent network</h2>
+        <span class="hint">Lines light up as messages travel</span>
+      </div>
+      <svg id="graph" viewBox="0 0 820 330" role="img" aria-label="Agent communication graph"></svg>
+    </div>
+
+    <div class="panel composer">
+      <label for="taskInput">Task for the agents</label>
+      <textarea id="taskInput" rows="3">Build a small todo app with add, complete and delete features</textarea>
+      <div class="controls">
+        <label>Mode
+          <select id="modeSelect">
+            <option value="pipeline" selected>Pipeline (research → code → review → write)</option>
+            <option value="negotiate">Negotiate (coder ↔ reviewer loop)</option>
+            <option value="parallel">Parallel (3 agents at once)</option>
+          </select>
+        </label>
+        <label>Rounds
+          <select id="roundsSelect"><option>1</option><option selected>2</option><option>3</option></select>
+        </label>
+        <label>LLM provider
+          <select id="providerSelect">
+            <option value="" selected>Auto (from .env)</option>
+            <option value="gemini">Gemini</option>
+            <option value="groq">Groq</option>
+            <option value="openai">OpenAI</option>
+            <option value="ollama">Ollama (local)</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="useLlm" checked> Use LLM if key present</label>
+      </div>
+      <div class="actions">
+        <button id="runBtn" class="btn primary">▶ Run agents</button>
+        <button id="demoBtn" class="btn">Load demo task</button>
+        <button id="clearBtn" class="btn ghost">Clear</button>
+        <span id="runMeta" class="hint"></span>
+      </div>
+      <p id="errorBox" class="error" hidden></p>
+    </div>
+
+    <div class="panel timeline-panel">
+      <div class="panel-head">
+        <h2>Message bus timeline</h2>
+        <div class="filters">
+          <select id="filterAgent" aria-label="Filter by agent"><option value="">All agents</option></select>
+          <select id="filterType" aria-label="Filter by type">
+            <option value="">All types</option><option>TASK</option><option>RESULT</option>
+            <option>QUESTION</option><option>ANSWER</option><option>BROADCAST</option>
+            <option>ANNOUNCE</option><option>ERROR</option>
+          </select>
+        </div>
+      </div>
+      <ol id="timeline" class="timeline">
+        <li class="empty">No messages yet — run a task and watch agents talk.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Output -->
+  <aside class="panel output-panel" aria-label="Output">
+    <h2>Output</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-stage="final">Final</button>
+      <button class="tab" data-stage="researcher">Researcher</button>
+      <button class="tab" data-stage="coder">Coder</button>
+      <button class="tab" data-stage="writer">Writer</button>
+    </div>
+    <pre id="outputView" class="output-view">Run a task to see the writer's final deliverable here.
+Stage tabs show what each specialist produced.</pre>
+    <div class="stats">
+      <div><strong id="statMessages">0</strong><span>messages</span></div>
+      <div><strong id="statAgentsTalked">0</strong><span>agents talked</span></div>
+      <div><strong id="statDuration">—</strong><span>duration</span></div>
+    </div>
+  </aside>
+</main>
+
+<footer>Zero-dependency: Python stdlib server + vanilla HTML/CSS/JS · No <code>npm install</code> needed</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
