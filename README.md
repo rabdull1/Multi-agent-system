@@ -8,7 +8,7 @@ bus timeline.
 
 **Zero dependencies** — Python stdlib server + vanilla HTML/CSS/JS. No `npm install`, no `pip install`.
 
-![Multi-agent UI]("Screenshot 2026-12-13 181339.png")
+img src="Screenshot 2026-12-13 181339.png" alt="Multi-agent UI" width="800">
 
 ## ▶️ Run it
 
