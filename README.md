@@ -8,7 +8,7 @@ bus timeline.
 
 **Zero dependencies** — Python stdlib server + vanilla HTML/CSS/JS. No `npm install`, no `pip install`.
 
-img src="assets/agent.png" alt="Multi-agent UI" width="800">
+<img src="assets/agent.png" alt="Multi-agent UI" width="800">
 
 ## ▶️ Run it
 
